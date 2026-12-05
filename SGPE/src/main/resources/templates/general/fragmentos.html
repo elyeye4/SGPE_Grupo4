@@ -58,6 +58,12 @@
                     [[#{plantilla.prestamos}]]
                 </a>
 
+                <a th:if="${esAdmin}"
+                   class="nav-link"
+                   th:href="@{/prestamo/activos}">
+                    [[#{plantilla.devoluciones}]]
+                </a>
+
                 <span th:text="${nombreUsuario}"></span>
 
                 <form th:action="@{/logout}"

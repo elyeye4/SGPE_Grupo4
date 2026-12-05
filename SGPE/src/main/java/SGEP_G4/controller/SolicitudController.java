@@ -51,6 +51,11 @@ public class SolicitudController {
 
         model.addAttribute("solicitud", solicitud.get());
 
+        if ("RECHAZADO".equals(solicitud.get().getEstado().getNombreEstado())) {
+            prestamoService.getMotivoRechazo(idPrestamo)
+                    .ifPresent(motivo -> model.addAttribute("motivoRechazo", motivo));
+        }
+
         return "solicitud/detalle";
     }
 

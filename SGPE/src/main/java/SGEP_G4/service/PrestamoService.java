@@ -8,7 +8,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import SGEP_G4.domain.Devolucion;
 import SGEP_G4.domain.Movimiento;
+import SGEP_G4.repository.DevolucionRepository;
 import SGEP_G4.repository.EstadoRepository;
 import SGEP_G4.repository.EquipoRepository;
 import SGEP_G4.repository.MovimientoRepository;
@@ -24,6 +26,7 @@ public class PrestamoService {
     private final EquipoRepository equipoRepository;
     private final EstadoRepository estadoRepository;
     private final MovimientoRepository movimientoRepository;
+    private final DevolucionRepository devolucionRepository;
 
     @Transactional(readOnly = true)
     public List<Prestamo> getMisSolicitudes(String username) {
@@ -123,6 +126,125 @@ public class PrestamoService {
         movimientoRepository.save(movimiento);
 
         return prestamoRepository.save(prestamo);
+    }
+
+    @Transactional
+    public Prestamo rechazarSolicitud(Integer idPrestamo, String motivo,
+            String usernameAdmin) {
+
+        var prestamo = prestamoRepository.findById(idPrestamo)
+                .orElseThrow(() -> new IllegalStateException(
+                "prestamo.error.noExiste"));
+
+        if (!"PENDIENTE".equals(prestamo.getEstado().getNombreEstado())) {
+            throw new IllegalStateException("prestamo.error.noPendienteRechazo");
+        }
+
+        var motivoRechazo = motivo == null ? "" : motivo.trim();
+
+        if (motivoRechazo.isEmpty()) {
+            throw new IllegalStateException("prestamo.error.motivoRequerido");
+        }
+
+        if (motivoRechazo.length() > 200) {
+            throw new IllegalStateException("prestamo.error.motivoLargo");
+        }
+
+        var administrador = usuarioRepository.findByUsername(usernameAdmin)
+                .orElseThrow();
+
+        var rechazado = estadoRepository.findByNombreEstado("RECHAZADO")
+                .orElseThrow();
+
+        prestamo.setEstado(rechazado);
+        prestamo.setUsuarioAdministrador(administrador);
+
+        var movimiento = new Movimiento();
+        movimiento.setPrestamo(prestamo);
+        movimiento.setUsuario(administrador);
+        movimiento.setTipoMovimiento("SOLICITUD_RECHAZADA");
+        movimiento.setDescripcionMovimiento(motivoRechazo);
+        movimiento.setEstado(rechazado);
+        movimiento.setFechaMovimiento(LocalDateTime.now());
+        movimientoRepository.save(movimiento);
+
+        return prestamoRepository.save(prestamo);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<String> getMotivoRechazo(Integer idPrestamo) {
+        return movimientoRepository
+                .findFirstByPrestamo_IdPrestamoAndTipoMovimientoOrderByFechaMovimientoDesc(
+                        idPrestamo, "SOLICITUD_RECHAZADA")
+                .map(Movimiento::getDescripcionMovimiento);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Prestamo> getPrestamosActivos() {
+        return prestamoRepository
+                .findByEstado_NombreEstadoOrderByFechaDevolucionLimiteAsc(
+                        "APROBADO");
+    }
+
+    @Transactional
+    public Devolucion registrarDevolucion(Integer idPrestamo,
+            String observaciones, String usernameAdmin) {
+
+        var prestamo = prestamoRepository.findById(idPrestamo)
+                .orElseThrow(() -> new IllegalStateException(
+                "prestamo.error.noExiste"));
+
+        if (!"APROBADO".equals(prestamo.getEstado().getNombreEstado())
+                || devolucionRepository.existsByPrestamo_IdPrestamo(idPrestamo)) {
+            throw new IllegalStateException("devolucion.error.noActivo");
+        }
+
+        var observacionesDevolucion = observaciones == null
+                ? "" : observaciones.trim();
+
+        if (observacionesDevolucion.length() > 250) {
+            throw new IllegalStateException("devolucion.error.observacionesLargas");
+        }
+
+        var administrador = usuarioRepository.findByUsername(usernameAdmin)
+                .orElseThrow();
+
+        var devuelto = estadoRepository.findByNombreEstado("DEVUELTO")
+                .orElseThrow();
+
+        var disponible = estadoRepository.findByNombreEstado("DISPONIBLE")
+                .orElseThrow();
+
+        var ahora = LocalDateTime.now();
+
+        var devolucion = new Devolucion();
+        devolucion.setPrestamo(prestamo);
+        devolucion.setFechaDevolucionReal(ahora);
+        devolucion.setObservacionesDevolucion(
+                observacionesDevolucion.isEmpty() ? null : observacionesDevolucion);
+        devolucion.setUsuarioAdministrador(administrador);
+        devolucion.setEstado(devuelto);
+        devolucionRepository.save(devolucion);
+
+        prestamo.setEstado(devuelto);
+        prestamo.setDevolucion(devolucion);
+        prestamoRepository.save(prestamo);
+
+        var equipo = prestamo.getEquipo();
+        equipo.setEstado(disponible);
+        equipoRepository.save(equipo);
+
+        var movimiento = new Movimiento();
+        movimiento.setPrestamo(prestamo);
+        movimiento.setUsuario(administrador);
+        movimiento.setTipoMovimiento("DEVOLUCION_REGISTRADA");
+        movimiento.setDescripcionMovimiento(
+                "El administrador registró la devolución del equipo.");
+        movimiento.setEstado(devuelto);
+        movimiento.setFechaMovimiento(ahora);
+        movimientoRepository.save(movimiento);
+
+        return devolucion;
     }
 
     // HU14 - Cancelar una solicitud pendiente

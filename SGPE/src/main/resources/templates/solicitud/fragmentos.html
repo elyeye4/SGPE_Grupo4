@@ -127,7 +127,23 @@
 
                         <dd class="col-sm-8"
                             th:if="${solicitud.estado.nombreEstado == 'DEVUELTO'}"
-                            th:text="${solicitud.fechaEntrega}">
+                            th:text="${solicitud.devolucion != null ? #temporals.format(solicitud.devolucion.fechaDevolucionReal, 'dd/MM/yyyy HH:mm') : ''}">
+                        </dd>
+
+                        <dt class="col-sm-4"
+                            th:if="${solicitud.devolucion != null and solicitud.devolucion.observacionesDevolucion != null}">
+                            [[#{devolucion.observaciones}]]
+                        </dt>
+                        <dd class="col-sm-8"
+                            th:if="${solicitud.devolucion != null and solicitud.devolucion.observacionesDevolucion != null}"
+                            th:text="${solicitud.devolucion.observacionesDevolucion}">
+                        </dd>
+
+                        <dt class="col-sm-4" th:if="${motivoRechazo}">
+                            [[#{prestamo.motivoRechazo}]]
+                        </dt>
+                        <dd class="col-sm-8 text-danger" th:if="${motivoRechazo}"
+                            th:text="${motivoRechazo}">
                         </dd>
                     </dl>
                 </div>
@@ -197,7 +213,7 @@
                             <td th:text="${solicitud.idPrestamo}"></td>
                             <td th:text="${solicitud.equipo.nombreEquipo}"></td>
                             <td th:text="${solicitud.fechaInicio}"></td>
-                            <td th:text="${solicitud.fechaEntrega}"></td>
+                            <td th:text="${solicitud.devolucion != null ? #temporals.format(solicitud.devolucion.fechaDevolucionReal, 'dd/MM/yyyy HH:mm') : ''}"></td>
                             <td>
                                 <span class="badge bg-secondary"
                                       th:text="${solicitud.estado.nombreEstado}">
