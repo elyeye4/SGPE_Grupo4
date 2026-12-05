@@ -66,10 +66,10 @@
 
                             <td th:text="${s.observacionesPrestamo}"></td>
 
-                            <td>
+                            <td class="text-nowrap">
                                 <form th:action="@{/prestamo/aprobar}"
                                       method="post"
-                                      class="mb-0"
+                                      class="d-inline mb-0"
                                       th:data-confirmar="#{prestamo.confirmarAprobar}">
                                     <input type="hidden"
                                            name="idPrestamo"
@@ -81,10 +81,187 @@
                                         <i class="fas fa-check"></i> [[#{prestamo.aprobar}]]
                                     </button>
                                 </form>
+
+                                <button type="button"
+                                        class="btn btn-outline-danger btn-sm"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#rechazoModal"
+                                        th:data-id="${s.idPrestamo}"
+                                        th:data-descripcion="${s.equipo.nombreEquipo + ' - ' + s.usuarioSolicitante.username}">
+                                    <i class="fas fa-xmark"></i> [[#{prestamo.rechazar}]]
+                                </button>
                             </td>
                         </tr>
                     </tbody>
                 </table>
+            </div>
+
+            <div class="modal fade" id="rechazoModal" tabindex="-1"
+                 aria-labelledby="rechazoModalTitulo" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <form th:action="@{/prestamo/rechazar}" method="post">
+                            <input type="hidden" id="rechazoId" name="idPrestamo"/>
+
+                            <div class="modal-header bg-danger text-white">
+                                <h5 class="modal-title" id="rechazoModalTitulo">
+                                    [[#{prestamo.rechazarTitulo}]]
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white"
+                                        data-bs-dismiss="modal"
+                                        th:aria-label="#{accion.cerrar}"></button>
+                            </div>
+
+                            <div class="modal-body">
+                                <p class="mb-3">
+                                    [[#{prestamo.solicitud}]]
+                                    <strong id="rechazoDescripcion"></strong>
+                                </p>
+
+                                <label for="rechazoMotivo" class="form-label">
+                                    [[#{prestamo.motivoRechazo}]]
+                                </label>
+                                <textarea id="rechazoMotivo"
+                                          name="motivo"
+                                          class="form-control"
+                                          rows="3"
+                                          maxlength="200"
+                                          required></textarea>
+                                <div class="form-text">[[#{prestamo.motivoAyuda}]]</div>
+                            </div>
+
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">
+                                    [[#{accion.cancelar}]]
+                                </button>
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fas fa-xmark"></i> [[#{prestamo.rechazar}]]
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section th:fragment="activos">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 mb-0">[[#{devolucion.activos}]]</h1>
+
+                <span class="badge text-bg-primary fs-6">
+                    [[#{devolucion.totalActivos}]]: [[${totalActivos}]]
+                </span>
+            </div>
+
+            <div th:if="${#lists.isEmpty(prestamos)}"
+                 class="alert alert-info">
+                [[#{devolucion.sinActivos}]]
+            </div>
+
+            <div th:unless="${#lists.isEmpty(prestamos)}"
+                 class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>[[#{solicitud.numero}]]</th>
+                            <th>[[#{prestamo.solicitante}]]</th>
+                            <th>[[#{solicitud.equipo}]]</th>
+                            <th>[[#{devolucion.fechaAprobacion}]]</th>
+                            <th>[[#{solicitud.fechaInicio}]]</th>
+                            <th>[[#{solicitud.fechaDevolucion}]]</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="p : ${prestamos}">
+                            <td th:text="${p.idPrestamo}"></td>
+
+                            <td>
+                                <span th:text="${p.usuarioSolicitante.nombreUsuario + ' ' + p.usuarioSolicitante.apellido1}"></span>
+                                <br/>
+                                <small class="texto-secundario"
+                                       th:text="${p.usuarioSolicitante.username}"></small>
+                            </td>
+
+                            <td>
+                                <a th:href="@{/equipo/detalle/{id}(id=${p.equipo.idEquipo})}"
+                                   th:text="${p.equipo.nombreEquipo}"></a>
+                            </td>
+
+                            <td th:text="${p.fechaAprobacion != null ? #temporals.format(p.fechaAprobacion, 'dd/MM/yyyy HH:mm') : ''}"></td>
+
+                            <td th:text="${#temporals.format(p.fechaInicio, 'dd/MM/yyyy')}"></td>
+
+                            <td>
+                                <span th:text="${#temporals.format(p.fechaDevolucionLimite, 'dd/MM/yyyy')}"></span>
+                                <span th:if="${p.fechaDevolucionLimite.isBefore(hoy)}"
+                                      class="badge text-bg-danger ms-1">
+                                    [[#{devolucion.atrasado}]]
+                                </span>
+                            </td>
+
+                            <td>
+                                <button type="button"
+                                        class="btn btn-primary btn-sm text-nowrap"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#devolucionModal"
+                                        th:data-id="${p.idPrestamo}"
+                                        th:data-descripcion="${p.equipo.nombreEquipo + ' - ' + p.usuarioSolicitante.username}">
+                                    <i class="fas fa-rotate-left"></i> [[#{devolucion.registrar}]]
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="modal fade" id="devolucionModal" tabindex="-1"
+                 aria-labelledby="devolucionModalTitulo" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <form th:action="@{/prestamo/devolver}" method="post">
+                            <input type="hidden" id="devolucionId" name="idPrestamo"/>
+
+                            <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title" id="devolucionModalTitulo">
+                                    [[#{devolucion.registrar}]]
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white"
+                                        data-bs-dismiss="modal"
+                                        th:aria-label="#{accion.cerrar}"></button>
+                            </div>
+
+                            <div class="modal-body">
+                                <p class="mb-3">
+                                    [[#{devolucion.prestamo}]]
+                                    <strong id="devolucionDescripcion"></strong>
+                                </p>
+
+                                <label for="devolucionObservaciones" class="form-label">
+                                    [[#{devolucion.observaciones}]]
+                                </label>
+                                <textarea id="devolucionObservaciones"
+                                          name="observaciones"
+                                          class="form-control"
+                                          rows="3"
+                                          maxlength="250"></textarea>
+                                <div class="form-text">[[#{devolucion.observacionesAyuda}]]</div>
+                            </div>
+
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">
+                                    [[#{accion.cancelar}]]
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-check"></i> [[#{devolucion.confirmar}]]
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
         </section>
     </body>

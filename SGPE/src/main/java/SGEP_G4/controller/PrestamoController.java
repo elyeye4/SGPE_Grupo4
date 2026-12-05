@@ -2,6 +2,7 @@ package SGEP_G4.controller;
 
 import SGEP_G4.service.PrestamoService;
 import java.security.Principal;
+import java.time.LocalDate;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
@@ -50,5 +51,58 @@ public class PrestamoController {
         redirectAttributes.addAttribute(titulo,
                 messageSource.getMessage(mensaje, null, Locale.getDefault()));
         return "redirect:/prestamo/pendientes";
+    }
+
+    @PostMapping("/rechazar")
+    public String rechazar(@RequestParam Integer idPrestamo,
+            @RequestParam(required = false) String motivo,
+            Principal principal,
+            RedirectAttributes redirectAttributes) {
+
+        String titulo = "todoOk";
+        String mensaje = "prestamo.rechazado";
+
+        try {
+            prestamoService.rechazarSolicitud(idPrestamo, motivo,
+                    principal.getName());
+        } catch (IllegalStateException e) {
+            titulo = "error";
+            mensaje = e.getMessage();
+        }
+
+        redirectAttributes.addAttribute(titulo,
+                messageSource.getMessage(mensaje, null, Locale.getDefault()));
+        return "redirect:/prestamo/pendientes";
+    }
+
+    @GetMapping("/activos")
+    public String activos(Model model) {
+        var prestamos = prestamoService.getPrestamosActivos();
+        model.addAttribute("prestamos", prestamos);
+        model.addAttribute("totalActivos", prestamos.size());
+        model.addAttribute("hoy", LocalDate.now());
+        return "prestamo/activos";
+    }
+
+    @PostMapping("/devolver")
+    public String devolver(@RequestParam Integer idPrestamo,
+            @RequestParam(required = false) String observaciones,
+            Principal principal,
+            RedirectAttributes redirectAttributes) {
+
+        String titulo = "todoOk";
+        String mensaje = "devolucion.registrada";
+
+        try {
+            prestamoService.registrarDevolucion(idPrestamo, observaciones,
+                    principal.getName());
+        } catch (IllegalStateException e) {
+            titulo = "error";
+            mensaje = e.getMessage();
+        }
+
+        redirectAttributes.addAttribute(titulo,
+                messageSource.getMessage(mensaje, null, Locale.getDefault()));
+        return "redirect:/prestamo/activos";
     }
 }

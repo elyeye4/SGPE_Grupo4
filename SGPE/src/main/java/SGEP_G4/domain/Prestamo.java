@@ -58,4 +58,7 @@ public class Prestamo implements Serializable {
     @ManyToOne
     @JoinColumn(name = "ID_ESTADO")
     private Estado estado;
+
+    @OneToOne(mappedBy = "prestamo")
+    private Devolucion devolucion;
 }
