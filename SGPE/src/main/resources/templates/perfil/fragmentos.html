@@ -1,0 +1,73 @@
+<!-- HU03 - Consulta del perfil del usuario autenticado -->
+<section th:fragment="consulta">
+    <h2 class="mb-4">[[#{perfil.titulo}]]</h2>
+    <div class="card card-sgpe">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">[[#{perfil.username}]]</dt>
+                <dd class="col-sm-8" th:text="${usuario.username}"></dd>
+                <dt class="col-sm-4">[[#{perfil.nombre}]]</dt>
+                <dd class="col-sm-8" th:text="${usuario.nombreUsuario}"></dd>
+                <dt class="col-sm-4">[[#{perfil.apellido1}]]</dt>
+                <dd class="col-sm-8" th:text="${usuario.apellido1}"></dd>
+                <dt class="col-sm-4">[[#{perfil.apellido2}]]</dt>
+                <dd class="col-sm-8" th:text="${usuario.apellido2}"></dd>
+                <dt class="col-sm-4">[[#{perfil.correo}]]</dt>
+                <dd class="col-sm-8" th:text="${usuario.correo}"></dd>
+                <dt class="col-sm-4">[[#{perfil.telefono}]]</dt>
+                <dd class="col-sm-8" th:text="${usuario.telefono}"></dd>
+            </dl>
+        </div>
+    </div>
+    <a th:href="@{/perfil/modificar}" class="btn btn-sgpe mt-3">
+        [[#{perfil.editar}]]
+    </a>
+</section>
+
+<!-- HU04 - Actualización de los datos personales y de contacto -->
+<section th:fragment="editar">
+    <h2 class="mb-4">[[#{perfil.editar}]]</h2>
+    <div class="card card-sgpe">
+        <div class="card-body">
+            <form th:action="@{/perfil/guardar}" th:object="${usuario}" method="post">
+                <div class="mb-3">
+                    <label for="nombreUsuario" class="form-label">[[#{perfil.nombre}]]</label>
+                    <input type="text" id="nombreUsuario" th:field="*{nombreUsuario}"
+                           class="form-control" maxlength="40" required
+                           th:classappend="${#fields.hasErrors('nombreUsuario')} ? 'is-invalid'"/>
+                    <div class="invalid-feedback" th:errors="*{nombreUsuario}"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="apellido1" class="form-label">[[#{perfil.apellido1}]]</label>
+                    <input type="text" id="apellido1" th:field="*{apellido1}"
+                           class="form-control" maxlength="40" required
+                           th:classappend="${#fields.hasErrors('apellido1')} ? 'is-invalid'"/>
+                    <div class="invalid-feedback" th:errors="*{apellido1}"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="apellido2" class="form-label">[[#{perfil.apellido2}]]</label>
+                    <input type="text" id="apellido2" th:field="*{apellido2}"
+                           class="form-control" maxlength="40"
+                           th:classappend="${#fields.hasErrors('apellido2')} ? 'is-invalid'"/>
+                    <div class="invalid-feedback" th:errors="*{apellido2}"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="correo" class="form-label">[[#{perfil.correo}]]</label>
+                    <input type="email" id="correo" th:field="*{correo}"
+                           class="form-control" maxlength="100" required
+                           th:classappend="${#fields.hasErrors('correo')} ? 'is-invalid'"/>
+                    <div class="invalid-feedback" th:errors="*{correo}"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="telefono" class="form-label">[[#{perfil.telefono}]]</label>
+                    <input type="tel" id="telefono" th:field="*{telefono}"
+                           class="form-control" maxlength="25"
+                           th:classappend="${#fields.hasErrors('telefono')} ? 'is-invalid'"/>
+                    <div class="invalid-feedback" th:errors="*{telefono}"></div>
+                </div>
+                <button type="submit" class="btn btn-sgpe">[[#{accion.guardar}]]</button>
+                <a th:href="@{/perfil}" class="btn btn-secondary ms-2">[[#{accion.cancelar}]]</a>
+            </form>
+        </div>
+    </div>
+</section>

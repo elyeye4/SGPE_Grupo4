@@ -22,6 +22,25 @@ public class UsuarioService implements UserDetailsService {
         return usuarioRepository.findByUsername(username);
     }
 
+    @Transactional
+    public void actualizarPerfil(String username, Usuario datos) {
+        var usuario = usuarioRepository.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado"));
+
+        String correo = datos.getCorreo().trim();
+        if (usuarioRepository.existsByCorreoIgnoreCaseAndIdUsuarioNot(
+                correo, usuario.getIdUsuario())) {
+            throw new IllegalArgumentException("perfil.error.correoDuplicado");
+        }
+
+        usuario.setNombreUsuario(datos.getNombreUsuario().trim());
+        usuario.setApellido1(datos.getApellido1().trim());
+        usuario.setApellido2(datos.getApellido2() == null ? null : datos.getApellido2().trim());
+        usuario.setCorreo(correo);
+        usuario.setTelefono(datos.getTelefono() == null ? null : datos.getTelefono().trim());
+        usuarioRepository.saveAndFlush(usuario);
+    }
+
     @Override
     @Transactional(readOnly = true)
     public UserDetails loadUserByUsername(String username)

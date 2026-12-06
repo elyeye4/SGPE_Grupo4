@@ -64,6 +64,10 @@
                     [[#{plantilla.devoluciones}]]
                 </a>
 
+                <a class="nav-link" th:href="@{/perfil}">
+                    [[#{plantilla.perfil}]]
+                </a>
+
                 <span th:text="${nombreUsuario}"></span>
 
                 <form th:action="@{/logout}"
