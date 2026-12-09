@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.toLanguageTag()}">
 
     <head th:replace="~{general/fragmentos :: head}">
     </head>
@@ -10,45 +10,46 @@
         <header th:replace="~{general/fragmentos :: header}">
         </header>
 
-        <main class="container py-5">
+        <main class="container py-5"
+              th:with="estado=${equipo.estado?.nombreEstado}">
 
             <div class="card shadow-sm">
 
                 <div class="card-body">
 
                     <h1 class="h4 mb-4">
-                        Disponibilidad del equipo
+                        [[#{equipo.disponibilidad}]]
                     </h1>
 
                     <p>
-                        <strong>Equipo:</strong>
+                        <strong>[[#{solicitud.equipo}]]:</strong>
                         <span th:text="${equipo.nombreEquipo}"></span>
                     </p>
 
                     <p>
-                        <strong>Estado:</strong>
-                        <span th:text="${equipo.estado.nombreEstado}"></span>
+                        <strong>[[#{equipo.estado}]]:</strong>
+                        <span th:text="${estado == null ? #messages.msg('equipo.sinEstado') : (#messages.msgOrNull('estado.' + estado) ?: estado)}"></span>
                     </p>
 
-                    <div th:if="${equipo.estado.nombreEstado == 'DISPONIBLE'}">
+                    <div th:if="${estado == 'DISPONIBLE'}">
 
                         <div class="alert alert-success">
-                            El equipo se encuentra disponible para préstamo.
+                            [[#{equipo.disponible}]]
                         </div>
 
                         <a th:href="@{/solicitud/nueva/{idEquipo}(idEquipo=${equipo.idEquipo})}"
                            class="btn btn-primary">
 
-                            Solicitar préstamo
+                            [[#{solicitud.solicitar}]]
 
                         </a>
 
                     </div>
 
-                    <div th:unless="${equipo.estado.nombreEstado == 'DISPONIBLE'}"
+                    <div th:unless="${estado == 'DISPONIBLE'}"
                          class="alert alert-warning">
 
-                        El equipo no se encuentra disponible para préstamo.
+                        [[#{equipo.noDisponible}]]
 
                     </div>
 

@@ -41,6 +41,9 @@ public class Usuario implements Serializable {
     @Column(name = "TELEFONO")
     private String telefono;
 
+    @Column(name = "IDIOMA", length = 2)
+    private String idioma;
+
     @ManyToOne
     @JoinColumn(name = "ID_ROL")
     private Rol rol;
