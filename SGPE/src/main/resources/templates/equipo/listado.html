@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
     <head th:replace="~{general/fragmentos :: head}"></head>
 
@@ -9,7 +9,7 @@
 
         <main class="container mt-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2 class="mb-0">Listado de equipos</h2>
+                <h2 class="mb-0" th:text="#{equipo.listado}"></h2>
 
                 <a th:if="${esAdmin}"
                    class="btn btn-success"
@@ -20,17 +20,25 @@
 
             <div th:replace="~{general/fragmentos :: alertas}"></div>
 
-            <form th:action="@{/equipo/listado}" method="get" class="row g-2 mb-3">
-                <div class="col-md-8">
-                    <input type="search" name="buscar" th:value="${buscar}"
-                           class="form-control" placeholder="Buscar equipos por nombre"
-                           aria-label="Buscar equipos por nombre" />
+            <form th:action="@{/equipo/listado}" method="get" class="row g-2 align-items-end mb-3">
+                <div class="col-sm">
+                    <label class="form-label" for="buscar" th:text="#{equipo.buscarNombre}"></label>
+                    <input type="search" id="buscar" name="buscar" th:value="${buscar}" class="form-control"/>
+                </div>
+                <div class="col-sm">
+                    <label class="form-label" for="idCategoria" th:text="#{equipo.categoria}"></label>
+                    <select id="idCategoria" name="idCategoria" class="form-select">
+                        <option value="" th:text="#{equipo.todasCategorias}"></option>
+                        <option th:each="categoria : ${categorias}" th:value="${categoria.idCategoria}"
+                                th:text="${categoria.nombreCategoria}"
+                                th:selected="${idCategoria == categoria.idCategoria}"></option>
+                    </select>
                 </div>
                 <div class="col-auto">
-                    <button class="btn btn-primary" type="submit">Buscar</button>
+                    <button class="btn btn-primary" type="submit" th:text="#{accion.buscar}"></button>
                 </div>
                 <div class="col-auto">
-                    <a class="btn btn-outline-secondary" th:href="@{/equipo/listado}">Ver todos</a>
+                    <a class="btn btn-outline-secondary" th:href="@{/equipo/listado}" th:text="#{accion.verTodos}"></a>
                 </div>
             </form>
 
@@ -39,12 +47,12 @@
                     <thead class="table-dark">
                         <tr>
                             <th>ID</th>
-                            <th>Nombre del equipo</th>
-                            <th>Descripción</th>
-                            <th>Categoría</th>
-                            <th>Imagen</th>
-                            <th>Estado</th>
-                            <th>Detalle</th>
+                            <th th:text="#{equipo.nombre}"></th>
+                            <th th:text="#{equipo.descripcion}"></th>
+                            <th th:text="#{equipo.categoria}"></th>
+                            <th th:text="#{equipo.imagenEtiqueta}"></th>
+                            <th th:text="#{equipo.estado}"></th>
+                            <th th:text="#{equipo.detalle}"></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -52,19 +60,20 @@
                             <td th:text="${equipo.idEquipo}"></td>
                             <td th:text="${equipo.nombreEquipo}"></td>
                             <td th:text="${equipo.descripcionEquipo}"></td>
-                            <td th:text="${equipo.categoria != null ? equipo.categoria.nombreCategoria : 'Sin categoría'}"></td>
+                            <td th:text="${equipo.categoria != null ? equipo.categoria.nombreCategoria : #messages.msg('equipo.sinCategoria')}"></td>
                             <td>
                                 <img th:if="${equipo.rutaImagen != null and !#strings.isEmpty(equipo.rutaImagen)}"
                                      th:src="${equipo.rutaImagen}"
-                                     alt="Imagen del equipo" width="90"
+                                     th:alt="#{equipo.fotoAlt}" width="90"
                                      class="img-thumbnail" />
                             </td>
-                            <td th:text="${equipo.estado != null ? equipo.estado.nombreEstado : 'Sin estado'}"></td>
+                            <td th:text="${equipo.estado != null
+                                    ? (#messages.msgOrNull('estado.' + equipo.estado.nombreEstado) ?: equipo.estado.nombreEstado)
+                                    : #messages.msg('equipo.sinEstado')}"></td>
                             <td>
                                 <a class="btn btn-outline-primary btn-sm"
-                                   th:href="@{/equipo/detalle/{id}(id=${equipo.idEquipo})}">
-                                    Ver detalle
-                                </a>
+                                   th:href="@{/equipo/detalle/{id}(id=${equipo.idEquipo})}"
+                                   th:text="#{solicitud.verDetalle}"></a>
                                 <a th:if="${esAdmin}"
                                    class="btn btn-warning btn-sm"
                                    th:href="@{/equipo/modificar/{id}(id=${equipo.idEquipo})}">
@@ -73,9 +82,7 @@
                             </td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(equipos)}">
-                            <td colspan="7" class="text-center">
-                                No se encontraron equipos.
-                            </td>
+                            <td colspan="7" class="text-center" th:text="#{equipo.sinResultados}"></td>
                         </tr>
                     </tbody>
                 </table>

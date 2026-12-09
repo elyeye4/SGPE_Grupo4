@@ -3,9 +3,9 @@ package SGEP_G4.controller;
 import SGEP_G4.service.PrestamoService;
 import java.security.Principal;
 import java.time.LocalDate;
-import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -49,7 +49,7 @@ public class PrestamoController {
         }
 
         redirectAttributes.addAttribute(titulo,
-                messageSource.getMessage(mensaje, null, Locale.getDefault()));
+                messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
         return "redirect:/prestamo/pendientes";
     }
 
@@ -71,7 +71,7 @@ public class PrestamoController {
         }
 
         redirectAttributes.addAttribute(titulo,
-                messageSource.getMessage(mensaje, null, Locale.getDefault()));
+                messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
         return "redirect:/prestamo/pendientes";
     }
 
@@ -102,7 +102,7 @@ public class PrestamoController {
         }
 
         redirectAttributes.addAttribute(titulo,
-                messageSource.getMessage(mensaje, null, Locale.getDefault()));
+                messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
         return "redirect:/prestamo/activos";
     }
 }

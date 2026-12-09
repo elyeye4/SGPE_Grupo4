@@ -74,6 +74,8 @@ El repositorio contiene el script:
 
 Este script permite crear la estructura necesaria de la base de datos y cargar los datos iniciales utilizados para las pruebas.
 
+Para actualizar una base de datos SGPE ya existente, aplicar una vez `SGPE/HU05_agregar_idioma.sql` antes de iniciar la aplicación. La instalación desde cero ya incluye esta columna.
+
 Las contraseñas de los usuarios se almacenan utilizando BCrypt.
 
 ### Usuarios de prueba

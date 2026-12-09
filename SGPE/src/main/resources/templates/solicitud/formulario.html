@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.toLanguageTag()}">
 
     <head th:replace="~{general/fragmentos :: head}">
     </head>
@@ -17,7 +17,7 @@
                 <div class="card-body">
 
                     <h1 class="h4 mb-4">
-                        Solicitar préstamo
+                        [[#{solicitud.solicitar}]]
                     </h1>
 
                     <form th:action="@{/solicitud/guardar}"
@@ -31,7 +31,7 @@
                         <div class="mb-3">
                             <label for="fechaInicio"
                                    class="form-label">
-                                Fecha de inicio
+                                [[#{solicitud.fechaInicio}]]
                             </label>
 
                             <input type="date"
@@ -50,7 +50,7 @@
                         <div class="mb-3">
                             <label for="fechaDevolucionLimite"
                                    class="form-label">
-                                Fecha de devolución
+                                [[#{solicitud.fechaDevolucion}]]
                             </label>
 
                             <input type="date"
@@ -74,7 +74,7 @@
                         <div class="mb-3">
                             <label for="observacionesPrestamo"
                                    class="form-label">
-                                Observaciones
+                                [[#{solicitud.observaciones}]]
                             </label>
 
                             <textarea id="observacionesPrestamo"
@@ -86,7 +86,7 @@
 
                         <button type="submit"
                                 class="btn btn-primary">
-                            Solicitar préstamo
+                            [[#{solicitud.solicitar}]]
                         </button>
 
                     </form>

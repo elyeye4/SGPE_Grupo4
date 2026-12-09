@@ -1,5 +1,5 @@
 <head th:fragment="head">
-    <title>SGPE</title>
+    <title th:text="#{aplicacion.titulo}">SGPE</title>
 
     <meta charset="UTF-8"/>
     <meta name="viewport"
@@ -26,7 +26,7 @@
 
 <header th:fragment="header">
     <nav class="navbar navbar-expand-lg navbar-sgpe">
-        <div class="container">
+        <div class="container gap-2">
 
             <a class="navbar-brand d-flex align-items-center"
                th:href="@{/}">
@@ -35,7 +35,7 @@
             </a>
 
             <div th:if="${usuarioAutenticado}"
-                 class="d-flex align-items-center gap-3">
+                 class="d-flex flex-wrap align-items-center gap-3">
 
                 <a class="nav-link"
                    th:href="@{/equipo/listado}">
@@ -78,6 +78,20 @@
                 </form>
             </div>
 
+            <form th:action="@{/idioma}" method="post" class="ms-auto mb-0">
+                <input type="hidden" name="volver" th:value="${rutaIdioma}"/>
+                <div class="btn-group btn-group-sm" role="group" th:aria-label="#{idioma.selector}">
+                    <button type="submit" name="lang" value="es" lang="es"
+                            class="btn btn-outline-primary"
+                            th:classappend="${#locale.language == 'es'} ? 'active' : ''"
+                            th:aria-pressed="${#locale.language == 'es'}">Español</button>
+                    <button type="submit" name="lang" value="en" lang="en"
+                            class="btn btn-outline-primary"
+                            th:classappend="${#locale.language == 'en'} ? 'active' : ''"
+                            th:aria-pressed="${#locale.language == 'en'}">English</button>
+                </div>
+            </form>
+
         </div>
     </nav>
 </header>
@@ -106,8 +120,6 @@
 <footer th:fragment="footer"
         class="footer-sgpe py-3 mt-5">
     <div class="container">
-        <p class="mb-0 small">
-            SGPE · Sistema de Gestión de Préstamos de Equipos
-        </p>
+        <p class="mb-0 small">SGPE · [[#{aplicacion.nombre}]]</p>
     </div>
 </footer>
