@@ -41,6 +41,11 @@ public class UsuarioService implements UserDetailsService {
         usuarioRepository.saveAndFlush(usuario);
     }
 
+    @Transactional
+    public void actualizarIdioma(String username, String idioma) {
+        usuarioRepository.actualizarIdioma(username, idioma);
+    }
+
     @Override
     @Transactional(readOnly = true)
     public UserDetails loadUserByUsername(String username)

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.toLanguageTag()}">
 
     <body>
         <section th:fragment="listado">
@@ -43,7 +43,7 @@
 
                             <td>
                                 <span class="badge text-bg-secondary"
-                                      th:text="${solicitud.estado.nombreEstado}">
+                                      th:text="${#messages.msgOrNull('estado.' + solicitud.estado.nombreEstado) ?: solicitud.estado.nombreEstado}">
                                 </span>
                             </td>
 
@@ -111,7 +111,7 @@
                             [[#{solicitud.estado}]]
                         </dt>
                         <dd class="col-sm-8"
-                            th:text="${solicitud.estado.nombreEstado}">
+                            th:text="${#messages.msgOrNull('estado.' + solicitud.estado.nombreEstado) ?: solicitud.estado.nombreEstado}">
                         </dd>
 
                         <dt class="col-sm-4">
@@ -216,7 +216,7 @@
                             <td th:text="${solicitud.devolucion != null ? #temporals.format(solicitud.devolucion.fechaDevolucionReal, 'dd/MM/yyyy HH:mm') : ''}"></td>
                             <td>
                                 <span class="badge bg-secondary"
-                                      th:text="${solicitud.estado.nombreEstado}">
+                                      th:text="${#messages.msgOrNull('estado.' + solicitud.estado.nombreEstado) ?: solicitud.estado.nombreEstado}">
                                 </span>
                             </td>
                             <td>

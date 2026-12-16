@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.toLanguageTag()}">
 
     <body>
         <!-- HU18 - Solicitudes pendientes de aprobación -->
@@ -54,7 +54,7 @@
                             <td>
                                 <span class="badge"
                                       th:classappend="${s.equipo.estado.nombreEstado == 'DISPONIBLE'} ? 'text-bg-success' : 'text-bg-warning'"
-                                      th:text="${s.equipo.estado.nombreEstado}">
+                                      th:text="${#messages.msgOrNull('estado.' + s.equipo.estado.nombreEstado) ?: s.equipo.estado.nombreEstado}">
                                 </span>
                             </td>
 
