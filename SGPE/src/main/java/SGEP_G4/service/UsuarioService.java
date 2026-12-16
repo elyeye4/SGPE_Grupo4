@@ -22,6 +22,11 @@ public class UsuarioService implements UserDetailsService {
         return usuarioRepository.findByUsername(username);
     }
 
+    @Transactional
+    public void actualizarIdioma(String username, String idioma) {
+        usuarioRepository.actualizarIdioma(username, idioma);
+    }
+
     @Override
     @Transactional(readOnly = true)
     public UserDetails loadUserByUsername(String username)

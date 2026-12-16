@@ -3,9 +3,9 @@ package SGEP_G4.controller;
 import SGEP_G4.domain.Equipo;
 import SGEP_G4.service.EquipoService;
 import jakarta.validation.Valid;
-import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -26,12 +26,12 @@ public class EquipoController {
 
     @GetMapping("/listado")
     public String listado(@RequestParam(name = "buscar", required = false) String buscar,
-                          Model model) {
+            @RequestParam(name = "idCategoria", required = false) Integer idCategoria, Model model) {
         String texto = buscar == null ? "" : buscar.trim();
 
-        model.addAttribute("equipos", texto.isEmpty()
-                ? equipoService.getEquipos()
-                : equipoService.buscarEquipos(texto));
+        model.addAttribute("equipos", equipoService.filtrarEquipos(texto, idCategoria));
+        model.addAttribute("categorias", equipoService.getCategorias());
+        model.addAttribute("idCategoria", idCategoria);
         model.addAttribute("buscar", texto);
         return "equipo/listado";
     }
@@ -119,7 +119,7 @@ public class EquipoController {
         }
 
         redirectAttributes.addAttribute(titulo,
-                messageSource.getMessage(mensaje, null, Locale.getDefault()));
+                messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
         return "redirect:/equipo/listado";
     }
 

@@ -9,4 +9,9 @@ import org.springframework.stereotype.Repository;
 public interface EquipoRepository extends JpaRepository<Equipo, Integer> {
 
     List<Equipo> findByNombreEquipoContainingIgnoreCase(String nombreEquipo);
+
+    List<Equipo> findByCategoria_IdCategoriaOrderByIdEquipoAsc(Integer idCategoria);
+
+    List<Equipo> findByCategoria_IdCategoriaAndNombreEquipoContainingIgnoreCaseOrderByIdEquipoAsc(
+            Integer idCategoria, String nombreEquipo);
 }

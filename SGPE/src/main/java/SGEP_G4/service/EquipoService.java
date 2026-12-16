@@ -35,6 +35,17 @@ public class EquipoService {
     }
 
     @Transactional(readOnly = true)
+    public List<Equipo> filtrarEquipos(String nombre, Integer idCategoria) {
+        if (idCategoria == null) {
+            return nombre.isEmpty() ? getEquipos() : buscarEquipos(nombre);
+        }
+        return nombre.isEmpty()
+                ? equipoRepository.findByCategoria_IdCategoriaOrderByIdEquipoAsc(idCategoria)
+                : equipoRepository.findByCategoria_IdCategoriaAndNombreEquipoContainingIgnoreCaseOrderByIdEquipoAsc(
+                        idCategoria, nombre);
+    }
+
+    @Transactional(readOnly = true)
     public Optional<Equipo> getEquipo(Integer idEquipo) {
         return equipoRepository.findById(idEquipo);
     }

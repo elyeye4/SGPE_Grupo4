@@ -14,8 +14,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import jakarta.validation.Valid;
 import org.springframework.validation.BindingResult;
 
-import java.util.Locale;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -85,7 +85,7 @@ public class SolicitudController {
 
             model.addAttribute(
                     "errorFecha",
-                    "La fecha de devolución no puede ser anterior a la fecha de inicio.");
+                    messageSource.getMessage("solicitud.error.fechas", null, LocaleContextHolder.getLocale()));
 
             model.addAttribute("idEquipo", idEquipo);
 
@@ -123,7 +123,7 @@ public class SolicitudController {
         }
 
         redirectAttributes.addAttribute(titulo,
-                messageSource.getMessage(mensaje, null, Locale.getDefault()));
+                messageSource.getMessage(mensaje, null, LocaleContextHolder.getLocale()));
 
         return "redirect:/solicitud/mis-solicitudes";
     }
