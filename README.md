@@ -1,10 +1,11 @@
-# SGPE - Sistema de Gestión de Préstamos de Equipos
+# SGPE — Sistema de Gestión de Préstamos de Equipos
 
-Proyecto desarrollado para el curso SC-403 Desarrollo de Aplicaciones Web y Patrones.
+**Universidad Fidélitas · SC-403 Desarrollo de Aplicaciones Web y Patrones**  
+**Grupo 4 · Entrega final · Semana 15**
 
 ## Objetivo
 
-Desarrollar una aplicación web que permita gestionar el préstamo de equipos, desde la solicitud hasta la devolución.
+Centralizar la gestión de préstamos de equipos, desde la consulta de disponibilidad y el registro de la solicitud hasta la devolución y la consulta del historial.
 
 ## Integrantes
 
@@ -13,175 +14,147 @@ Desarrollar una aplicación web que permita gestionar el préstamo de equipos, d
 - Elías León Montero
 - Andrés Fernando Sánchez Morales
 
+## Estado final
+
+El equipo completó e integró las **20 historias de usuario** en la rama principal (`main`) y realizó pruebas funcionales manuales desde la interfaz web.
+
 ## Tecnologías utilizadas
 
-- Java 21
-- Spring Boot
-- Thymeleaf
-- Bootstrap
-- Hibernate/JPA
-- MySQL
-- GitHub
+- Java 21, Spring Boot y Spring MVC.
+- Thymeleaf y Bootstrap para las vistas.
+- Spring Security para autenticación y autorización, con BCrypt para las contraseñas.
+- Hibernate, Spring Data JPA y MySQL para la persistencia.
+- Maven para la gestión de dependencias.
+- Git y GitHub para el control de versiones y la colaboración.
 
-## Estado actual
+## Módulos del sistema
 
-Avance 2 - Semana 9.
-
-Actualmente se cuenta con:
-
-- Estructura del proyecto basada en MVC.
-- Conexión funcional con MySQL mediante Hibernate/JPA.
-- Uso de Thymeleaf y Bootstrap en las vistas.
-- Inicio y cierre de sesión.
-- Control de usuarios y roles.
-- Consulta y búsqueda de equipos.
-- Consulta del detalle de equipos.
-- Consulta de disponibilidad de equipos.
-- Registro de solicitudes de préstamo.
-- Selección y validación de fechas para préstamos.
-- Consulta de solicitudes realizadas por el usuario.
-- Registro y edición de equipos.
-- Aprobación de préstamos.
-- Repositorio GitHub actualizado.
-- Trabajo colaborativo mediante ramas y Pull Requests.
+| Módulo | Funciones |
+|---|---|
+| Autenticación y seguridad | Inicio y cierre de sesión, con acceso según el rol asignado. |
+| Gestión del perfil | Consulta y actualización de datos personales con validación de correos duplicados. |
+| Internacionalización | Selección de español o inglés y almacenamiento de la preferencia del usuario. |
+| Gestión y consulta de equipos | Registro, edición, búsqueda, filtrado por categoría, consulta de detalles y disponibilidad. |
+| Gestión de solicitudes e historial | Registro de solicitudes, validación de fechas, seguimiento, cancelación de solicitudes pendientes y consulta del historial. |
+| Administración de préstamos y devoluciones | Aprobación o rechazo de solicitudes y registro de devoluciones por el administrador. |
 
 ## Historias de usuario implementadas
 
-Las siguientes historias de usuario se encuentran implementadas actualmente:
+| ID | Historia de usuario |
+|---|---|
+| HU01 | Iniciar sesión. |
+| HU02 | Cerrar sesión. |
+| HU03 | Consultar el perfil. |
+| HU04 | Actualizar los datos del perfil. |
+| HU05 | Cambiar el idioma entre español e inglés. |
+| HU06 | Consultar equipos. |
+| HU07 | Buscar equipos. |
+| HU08 | Filtrar equipos por categoría. |
+| HU09 | Consultar el detalle de un equipo. |
+| HU10 | Consultar la disponibilidad de un equipo. |
+| HU11 | Solicitar el préstamo de un equipo. |
+| HU12 | Seleccionar y validar las fechas del préstamo. |
+| HU13 | Consultar mis solicitudes. |
+| HU14 | Cancelar una solicitud pendiente. |
+| HU15 | Consultar el historial de préstamos. |
+| HU16 | Registrar un equipo. |
+| HU17 | Editar un equipo. |
+| HU18 | Aprobar un préstamo. |
+| HU19 | Rechazar un préstamo. |
+| HU20 | Registrar la devolución de un equipo. |
 
-- HU01 - Iniciar sesión.
-- HU02 - Cerrar sesión.
-- HU06 - Consultar equipos.
-- HU07 - Buscar equipos.
-- HU09 - Consultar detalle de equipos.
-- HU10 - Consultar disponibilidad.
-- HU11 - Solicitar préstamo.
-- HU12 - Seleccionar y validar fechas del préstamo.
-- HU13 - Consultar mis solicitudes.
-- HU16 - Registrar equipo.
-- HU17 - Editar equipo.
-- HU18 - Aprobar préstamo.
+## Instalación y ejecución local
 
-Esto representa 12 de las 20 historias de usuario definidas para el proyecto.
+### Requisitos
 
-## Base de datos
+- JDK 21 y Apache NetBeans con soporte para proyectos Maven.
+- MySQL en ejecución y un cliente SQL, como MySQL Workbench.
+- Para la instalación inicial, una cuenta de MySQL con permisos para crear y eliminar bases de datos y usuarios, y otorgar privilegios.
 
-El proyecto utiliza MySQL.
+### 1. Obtener el proyecto
 
-El repositorio contiene el script:
+Descomprimir el ZIP de la entrega o clonar el repositorio con Git.
 
-`SGPE_script_BD.sql`
+```bash
+git clone https://github.com/elyeye4/SGPE_Grupo4.git
+cd SGPE_Grupo4
+```
 
-Este script permite crear la estructura necesaria de la base de datos y cargar los datos iniciales utilizados para las pruebas.
+El directorio raíz contiene el script SQL y la carpeta `SGPE/` con el proyecto Maven.
 
-Para actualizar una base de datos SGPE ya existente, aplicar una vez `SGPE/HU05_agregar_idioma.sql` antes de iniciar la aplicación. La instalación desde cero ya incluye esta columna.
+### 2. Preparar la base de datos
 
-Las contraseñas de los usuarios se almacenan utilizando BCrypt.
+La base `sgpe` contiene ocho tablas. La tabla transaccional principal, `FIDE_PRESTAMO_TB`, relaciona al solicitante, al administrador, al equipo y al estado. Las tablas `FIDE_DEVOLUCION_TB` y `FIDE_MOVIMIENTO_TB` registran las devoluciones y los movimientos asociados.
 
-### Usuarios de prueba
+**Elegir una sola opción según el estado de la base de datos.**
 
-Administrador:
+#### Opción A. Instalación desde cero
 
-- Usuario: `admin`
-- Contraseña: `Admin123.`
+> **Advertencia:** el script principal elimina y vuelve a crear la base `sgpe` y las cuentas técnicas `sgpe_app` y `sgpe_consulta`. Usar una instancia de pruebas. Si se deben conservar datos existentes, seguir la opción B.
 
-Usuario solicitante:
+Ejecutar [SGPE_script_BD.sql](SGPE_script_BD.sql) en MySQL. El script crea las tablas, configura las cuentas técnicas y carga los datos iniciales. Ya incluye la columna `IDIOMA` y la restricción para los valores `es` y `en`. Omitir el script de actualización de idioma.
 
-- Usuario: `andres`
-- Contraseña: `Usuario123.`
+#### Opción B. Actualizar una instalación anterior de SGPE
 
-Usuario solicitante:
+Para comprobar si la tabla de usuarios ya tiene la columna de idioma, ejecutar esta consulta en MySQL.
 
-- Usuario: `maria`
-- Contraseña: `Usuario123.`
+```sql
+SHOW COLUMNS FROM sgpe.FIDE_USUARIO_TB LIKE 'IDIOMA';
+```
 
-## Trabajo con ramas
+- Si devuelve una fila, continuar con el paso 3.
+- Si la consulta se ejecuta correctamente y devuelve cero filas, aplicar una sola vez [HU05_agregar_idioma.sql](SGPE/HU05_agregar_idioma.sql).
 
-Se utiliza una rama principal llamada:
+### 3. Configurar la conexión
 
-`main`
+Revisar [application.properties](SGPE/src/main/resources/application.properties) y comprobar que los valores correspondan al entorno local.
 
-Cada integrante realiza sus cambios desde una rama de trabajo propia.
+| Propiedad | Configuración |
+|---|---|
+| `spring.datasource.url` | `jdbc:mysql://localhost:3306/sgpe` |
+| `spring.datasource.username` | Cuenta técnica de MySQL con permisos de lectura y escritura. |
+| `spring.datasource.password` | Contraseña de la cuenta técnica de MySQL. |
+| `server.port` | `8080` |
 
-Ejemplos:
+Las credenciales de la siguiente sección sirven para iniciar sesión en la aplicación web. La conexión a MySQL utiliza una cuenta técnica distinta.
 
-- `Juan`
-- `hugo`
-- `feature/andres`
+### 4. Iniciar la aplicación
 
-Los cambios desarrollados en las ramas se integran a `main` mediante Pull Requests.
+1. En Apache NetBeans, seleccionar **Archivo → Abrir proyecto** y elegir la carpeta `SGPE/` que contiene `pom.xml`.
+2. Verificar que el proyecto utilice JDK 21 y esperar a que Maven descargue las dependencias.
+3. Seleccionar **Ejecutar proyecto** y esperar a que Spring Boot complete el inicio.
+4. Abrir [http://localhost:8080](http://localhost:8080). Si se modificó el puerto, ajustar la dirección.
+5. Iniciar sesión con una cuenta de prueba.
 
-## Acuerdos del equipo
+## Usuarios de prueba
 
-- No trabajar directamente sobre `main`.
-- Cada integrante debe trabajar desde su propia cuenta de GitHub.
-- Cada integrante debe realizar sus cambios desde su rama de trabajo.
-- Antes de comenzar a desarrollar se debe actualizar el proyecto con los cambios de `main`.
-- Los commits deben describir el trabajo realizado.
-- Cuando el trabajo esté listo, se debe crear un Pull Request hacia `main`.
-- Otro integrante debe revisar los cambios antes de realizar el merge.
-- Todos los integrantes deben mantener actualizado su proyecto con los cambios de `main`.
+Cuentas de demostración para el entorno local. El punto final forma parte de cada contraseña.
 
-## Relación entre historias y tareas
+| Rol | Usuario | Contraseña |
+|---|---|---|
+| Administrador | `admin` | `Admin123.` |
+| Usuario solicitante | `andres` | `Usuario123.` |
+| Usuario solicitante | `maria` | `Usuario123.` |
 
-Las historias de usuario se encuentran registradas como Issues dentro del repositorio de GitHub.
+### Recorrido de prueba
 
-Cada Issue representa una funcionalidad que debe ser desarrollada por uno de los integrantes.
-
-Ejemplos:
-
-- `HU10 - Consultar disponibilidad`
-- `HU11 - Solicitar préstamo`
-- `HU12 - Seleccionar y validar fechas`
-- `HU16 - Registrar equipo`
-- `HU17 - Editar equipo`
-- `HU18 - Aprobar préstamo`
-
-Los Issues permiten identificar las funcionalidades pendientes, las funcionalidades en desarrollo y las historias que ya fueron implementadas.
-
-## Commits
-
-Se utilizan mensajes sencillos y descriptivos.
-
-## Ejecución del proyecto
-
-1. Clonar el repositorio.
-2. Ejecutar el script `SGPE_script_BD.sql` en MySQL.
-3. Verificar la configuración de conexión en `application.properties`.
-4. Abrir el proyecto en Apache NetBeans.
-5. Utilizar JDK 21.
-6. Ejecutar el proyecto Spring Boot.
-7. Abrir en el navegador:
-
-`http://localhost:8080`
-
-8. Iniciar sesión utilizando alguno de los usuarios de prueba.
+1. Ingresar como solicitante, buscar un equipo disponible, seleccionar fechas válidas y enviar la solicitud.
+2. Consultar el estado en **Mis solicitudes** y cerrar sesión.
+3. Ingresar como administrador, revisar la solicitud pendiente y aprobarla.
+4. En **Devoluciones**, localizar el préstamo activo y registrar la devolución.
+5. Volver a ingresar como solicitante y consultar el historial de préstamos.
 
 ## Trabajo colaborativo
 
-El desarrollo del proyecto se realiza mediante GitHub.
+El equipo registró las historias de usuario como [Issues](https://github.com/elyeye4/SGPE_Grupo4/issues) y distribuyó las tareas entre los integrantes. Cada integrante trabajó con su propia cuenta y una rama individual, actualizada con los cambios de `main`.
 
-Cada integrante cuenta con aportes dentro del repositorio mediante:
+Los integrantes registraron sus cambios mediante commits descriptivos y abrieron pull requests hacia `main`. Otro integrante revisó los cambios antes de integrarlos. El historial permite consultar las contribuciones y revisiones del equipo.
 
-- Ramas de trabajo.
-- Commits.
-- Issues.
-- Pull Requests.
-- Revisión de cambios.
-- Integración controlada hacia la rama `main`.
+- [Historial de commits de main](https://github.com/elyeye4/SGPE_Grupo4/commits/main/)
+- [Pull requests integrados](https://github.com/elyeye4/SGPE_Grupo4/pulls?q=is%3Apr+is%3Amerged)
 
-El repositorio se mantiene actualizado con los avances realizados por cada integrante.
+## Material complementario
 
-## Material complementario: prototipo navegable y archivo de diseño en Figma. 
-
-## Prototipo navegable
-
-https://www.figma.com/proto/4JINLBWM0u1wLHN6QnQHp5/Proyecto-SFPE?node-id=11-2&starting-point-node-id=11%3A2
-
-## Archivo de diseño
-
-https://www.figma.com/design/4JINLBWM0u1wLHN6QnQHp5/Proyecto-SFPE?node-id=0-1&t=jDYCaR7mjbCCgike-1
-
-## GitHub del proyecto
-
-https://github.com/elyeye4/SGPE_Grupo4.git
+- [Prototipo navegable en Figma](https://www.figma.com/proto/4JINLBWM0u1wLHN6QnQHp5/Proyecto-SFPE?node-id=11-2&starting-point-node-id=11%3A2)
+- [Archivo de diseño en Figma](https://www.figma.com/design/4JINLBWM0u1wLHN6QnQHp5/Proyecto-SFPE?node-id=0-1&t=jDYCaR7mjbCCgike-1)
+- [Repositorio del proyecto en GitHub](https://github.com/elyeye4/SGPE_Grupo4)
