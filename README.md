@@ -86,24 +86,9 @@ El directorio raíz contiene el script SQL y la carpeta `SGPE/` con el proyecto 
 
 La base `sgpe` contiene ocho tablas. La tabla transaccional principal, `FIDE_PRESTAMO_TB`, relaciona al solicitante, al administrador, al equipo y al estado. Las tablas `FIDE_DEVOLUCION_TB` y `FIDE_MOVIMIENTO_TB` registran las devoluciones y los movimientos asociados.
 
-**Elegir una sola opción según el estado de la base de datos.**
+**Advertencia:** el script elimina y vuelve a crear la base de datos `sgpe` y las cuentas técnicas `sgpe_app` y `sgpe_consulta`. Usar una instancia de pruebas y respaldar los datos que se necesiten conservar.
 
-#### Opción A. Instalación desde cero
-
-> **Advertencia:** el script principal elimina y vuelve a crear la base `sgpe` y las cuentas técnicas `sgpe_app` y `sgpe_consulta`. Usar una instancia de pruebas. Si se deben conservar datos existentes, seguir la opción B.
-
-Ejecutar [SGPE_script_BD.sql](SGPE_script_BD.sql) en MySQL. El script crea las tablas, configura las cuentas técnicas y carga los datos iniciales. Ya incluye la columna `IDIOMA` y la restricción para los valores `es` y `en`. Omitir el script de actualización de idioma.
-
-#### Opción B. Actualizar una instalación anterior de SGPE
-
-Para comprobar si la tabla de usuarios ya tiene la columna de idioma, ejecutar esta consulta en MySQL.
-
-```sql
-SHOW COLUMNS FROM sgpe.FIDE_USUARIO_TB LIKE 'IDIOMA';
-```
-
-- Si devuelve una fila, continuar con el paso 3.
-- Si la consulta se ejecuta correctamente y devuelve cero filas, aplicar una sola vez [HU05_agregar_idioma.sql](SGPE/HU05_agregar_idioma.sql).
+Ejecutar [SGPE_script_BD.sql](SGPE_script_BD.sql) en MySQL para crear las tablas, configurar las cuentas técnicas y cargar los datos iniciales.
 
 ### 3. Configurar la conexión
 
